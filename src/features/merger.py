@@ -1,8 +1,14 @@
-"""Feature matrix builder and temporal train/test splitter for CodePulse.
+"""Feature matrix builder and date-based train/test splitter for CodePulse.
 
 Merges all per-file feature DataFrames into one unified matrix and constructs
-binary bug-risk labels using a strict temporal split. Training data never sees
-future information — the cutoff is 6 months before the most recent commit.
+binary bug-risk labels from a date cutoff 6 months before the most recent commit.
+
+Known problems (see "Known Problems With the Method" in the README):
+    - The features are computed up to the most recent commit, but the labels come
+      from the 30 days after the cutoff. Training data therefore does contain
+      information from after the labels.
+    - A file changed both before and after the cutoff is in the training set and
+      in the test set, with the same features and the same label.
 """
 from __future__ import annotations
 
@@ -48,20 +54,22 @@ def build_feature_matrix(
     auth_df: pd.DataFrame,
     complexity_df: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series, list[str], list[str]]:
-    """Merge features and construct a temporally-split train/test dataset.
+    """Merge features and construct a train/test dataset split at a cutoff date.
 
     Combines all four per-file feature DataFrames into a single feature matrix,
     builds binary bug-risk labels from the labeled commit history, and splits
-    into training and test sets using a strict temporal cutoff. No random split
-    is ever used.
+    into training and test sets by file activity around a cutoff date. No random
+    split is used, but the two sets overlap and the features are newer than the
+    labels, so this does not prevent data leakage (see the module docstring).
 
-    Temporal logic:
+    Split logic:
         ref_date         = df["commit_date"].max()  (never datetime.now())
         cutoff           = ref_date - 6 months
         label_window_end = cutoff + 30 days
 
         train_files : files with at least one commit before cutoff
         test_files  : files with at least one commit on or after cutoff
+                      (a file can be in both)
         label = 1 iff file appears in an is_bugfix=True commit in
                 [cutoff, label_window_end)
 

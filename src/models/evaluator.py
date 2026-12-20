@@ -2,6 +2,9 @@
 
 Computes quantitative metrics and generates a Plotly precision-recall curve
 serialised as JSON, suitable for serving via the FastAPI results endpoint.
+
+The metrics are too optimistic: the test set shares files with the training set,
+its features are newer than its labels, and it was used for early stopping.
 """
 from __future__ import annotations
 

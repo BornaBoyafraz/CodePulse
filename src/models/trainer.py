@@ -1,7 +1,8 @@
 """XGBoost model trainer for the CodePulse bug-risk prediction pipeline.
 
 Trains a binary classifier on the merged feature matrix produced by merger.py.
-Uses a strict temporal train/test split — no random shuffle is ever applied.
+The train/test sets are split by date, but they share files, and the test set is
+also used for early stopping, so the printed metrics are too optimistic.
 Class imbalance is handled via scale_pos_weight derived from the training set.
 """
 from __future__ import annotations
@@ -26,11 +27,12 @@ def train_model(
     X_test: pd.DataFrame,
     y_test: pd.Series,
 ) -> tuple[XGBClassifier, np.ndarray]:
-    """Train an XGBoost classifier and evaluate it on the temporal test split.
+    """Train an XGBoost classifier and evaluate it on the test split.
 
     Computes scale_pos_weight from the training set to handle class imbalance,
     trains with early stopping evaluated on the test set, then prints AUC-ROC,
-    average precision, and a classification report at threshold 0.5.
+    average precision, and a classification report at threshold 0.5. Because the
+    test set chooses the stopping point, it is not an independent measurement.
 
     Args:
         X_train: Feature matrix for the training split, indexed by file_path.

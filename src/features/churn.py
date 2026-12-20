@@ -3,7 +3,9 @@
 Computes rolling churn, change frequency, churn spike detection, and
 lifetime activity metrics for every file in a labeled commit DataFrame.
 All windows are anchored to the most recent commit in the dataset — not
-to today — so results are reproducible and free of future data leakage.
+to today — so results are reproducible. This does not prevent data leakage: the
+labels in merger.py come from a window about six months before that commit, so
+these features include activity from after the label window.
 """
 from __future__ import annotations
 
@@ -89,7 +91,8 @@ def compute_churn_features(df: pd.DataFrame) -> pd.DataFrame:
 
     The reference date is fixed at the maximum commit_date in the dataset,
     ensuring reproducibility across repeated calls on the same cached mining
-    output and preventing future data leakage into the feature set.
+    output. It is later than the label window used in merger.py, so the
+    features do contain information from after the labels (data leakage).
 
     Args:
         df: Labeled commit DataFrame produced by mine_repo and

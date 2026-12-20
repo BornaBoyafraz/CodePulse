@@ -2,7 +2,8 @@
 
 Computes how frequently files change together in the same commits. Tightly coupled
 files share risk — if one breaks, the other often follows. All logic is anchored
-to the commit dataset itself; no wall-clock time is ever used.
+to the commit dataset itself; no wall-clock time is ever used. All commits are
+counted, including those after the label window in merger.py (data leakage).
 """
 from __future__ import annotations
 

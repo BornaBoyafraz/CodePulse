@@ -82,7 +82,7 @@ def _run_pipeline(job_id: str, repo_url: str) -> None:
         2. Mine the full commit history via PyDriller (or load from cache).
         3. Label bug-fix commits via regex.
         4. Compute churn, coupling, authorship, complexity features.
-        5. Merge features and construct temporal train/test split with labels.
+        5. Merge features and construct the date-based train/test split with labels.
         6. Train XGBoost model.
         7. Generate SHAP explanations.
         8. Write ranked FileRisk list to the job store.

@@ -4,6 +4,8 @@ Files touched by many authors tend to accumulate inconsistencies. Files dominate
 by a single author are a bus factor risk — knowledge concentrates in one person.
 All rolling windows are anchored to the most recent commit in the dataset, never
 to datetime.now(), ensuring reproducibility across repeated runs on cached data.
+That commit is later than the label window used in merger.py, so these features
+include activity from after the labels (data leakage).
 """
 from __future__ import annotations
 
@@ -46,10 +48,10 @@ def _validate_input(df: pd.DataFrame) -> None:
 def compute_authorship_features(df: pd.DataFrame) -> pd.DataFrame:
     """Compute authorship-based risk features per file.
 
-    Bus factor and author diversity are strong predictors of future instability.
-    A file owned by one person becomes high-risk when that person is unavailable
-    or changes their patterns. Shannon entropy captures the full distribution of
-    authorship — not just the top contributor.
+    The idea behind these features is that a file owned by one person is a risk
+    when that person is unavailable. How well they predict bugs has not been
+    measured here. Shannon entropy captures the full distribution of authorship —
+    not just the top contributor.
 
     Args:
         df: Labeled commit DataFrame produced by mine_repo and

@@ -2,7 +2,9 @@
 
 Uses radon to measure code complexity per file. Non-Python files receive zero
 values. Files that cannot be parsed are logged as warnings and also receive zero
-values so the feature matrix remains complete.
+values so the feature matrix remains complete. The code that is measured is the
+current version, which is newer than the label window used in merger.py (data
+leakage).
 """
 from __future__ import annotations
 
