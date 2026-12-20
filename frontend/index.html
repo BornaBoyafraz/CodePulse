@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodePulse — Predictive Code Risk</title>
-  <meta name="description" content="Predict which files in any GitHub repo are most likely to introduce bugs in the next 30 days." />
+  <title>CodePulse — Code Risk from Git History</title>
+  <meta name="description" content="Give the recently changed files of a public GitHub repo a risk score from their git history." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,7 +35,7 @@
     </div>
 
     <p class="hero-subtitle">
-      Enter any public GitHub repository URL to predict which files are most likely to introduce bugs.
+      Enter a public GitHub repository URL to rank its recently changed files by risk.
     </p>
 
     <div class="input-group">
@@ -75,14 +75,14 @@
     <details class="how-it-works">
       <summary class="how-it-works-toggle">ℹ How it works</summary>
       <ul class="how-it-works-list">
-        <li>CodePulse mines the full commit history of any public GitHub repo using PyDriller, extracting churn, coupling, authorship, and complexity signals per file.</li>
-        <li>An XGBoost model trained on past commit patterns — with a strict temporal split to prevent data leakage — predicts each file's probability of appearing in a bug-fix commit within the next 30 days.</li>
-        <li>SHAP values explain every risk score, showing exactly which signals are driving the prediction for each file.</li>
+        <li>CodePulse reads the commit history of a public GitHub repo (up to 15,000 commits) using PyDriller, extracting churn, coupling, authorship, and complexity signals per file.</li>
+        <li>An XGBoost model learns which files were touched by a bug-fix commit in a 30-day window about six months ago, and scores how much each file looks like them. Its test has data leakage, so the scores and the metrics are too optimistic. The README explains why.</li>
+        <li>SHAP values show the three signals that moved each file's score most, up or down.</li>
       </ul>
     </details>
 
     <footer class="hero-footer" aria-label="Powered by">
-      PyDriller &nbsp;·&nbsp; XGBoost &nbsp;·&nbsp; SHAP &nbsp;·&nbsp; NetworkX
+      PyDriller &nbsp;·&nbsp; XGBoost &nbsp;·&nbsp; SHAP
     </footer>
 
   </main>
@@ -171,8 +171,8 @@
               <tr>
                 <th scope="col">#</th>
                 <th scope="col">File Path</th>
-                <th scope="col" title="Predicted probability (0–100) that this file will appear in a bug-fix commit within 30 days.">Risk Score ⓘ</th>
-                <th scope="col" class="drivers-header" title="The top SHAP feature drivers pushing the risk score up for this file.">Top Drivers ⓘ</th>
+                <th scope="col" title="0–100: how much this file looks like files that were in bug-fix commits. Not a tested chance of a future bug.">Risk Score ⓘ</th>
+                <th scope="col" class="drivers-header" title="The three signals that moved this file's score most, up or down (SHAP).">Top Drivers ⓘ</th>
               </tr>
             </thead>
             <tbody id="risk-table-body">

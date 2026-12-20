@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodePulse — Predictive Code Risk</title>
-  <meta name="description" content="CodePulse mines your git history and uses machine learning to rank every file by bug risk — before anyone writes the code." />
+  <title>CodePulse — Code Risk from Git History</title>
+  <meta name="description" content="CodePulse reads a repository's git history and gives each recently changed file a risk score. A learning project." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,17 +38,17 @@
     <!-- Eyebrow badge -->
     <div class="hero-badge" aria-label="Product type">
       <span class="badge-dot"></span>
-      AI-powered · Temporal ML · Fully Explainable
+      Learning project · Machine learning on git history
     </div>
 
     <h1>
-      Predict which files will break<br />
-      <span class="accent">before anyone writes the code.</span>
+      See which files look risky<br />
+      <span class="accent">from their git history.</span>
     </h1>
     <p class="sub">
-      CodePulse mines the full commit history of any GitHub repository and uses
-      machine learning to rank every file by bug risk. Not static analysis — temporal prediction.
-      Powered by XGBoost and SHAP.
+      CodePulse reads the commit history of a public GitHub repository and uses
+      machine learning to rank recently changed files by risk. The scores are not a proven
+      forecast of future bugs. Built with XGBoost and SHAP.
     </p>
     <div class="hero-cta">
       <a href="/index.html" class="btn-primary lg">Try it free →</a>
@@ -87,8 +87,8 @@
         <div class="step-number">2</div>
         <h3>ML analyzes years of commit history</h3>
         <p>
-          An XGBoost model trained on historical patterns — with a strict temporal split
-          to prevent data leakage — scores every file across 10+ engineered risk signals.
+          An XGBoost model learns from which files were touched by bug-fix commits and
+          scores files on 22 signals. Its test still has data leakage: the README explains how.
         </p>
       </div>
 
@@ -96,8 +96,8 @@
         <div class="step-number">3</div>
         <h3>Get a ranked risk map with plain-English explanations</h3>
         <p>
-          Every file gets a 0–100 risk score. SHAP values break down exactly which
-          signals drive each prediction — so you always know <em>why</em> a file is flagged.
+          Each recently changed file gets a 0–100 risk score. SHAP values show which
+          signals moved each score most — so you always know <em>why</em> a file is flagged.
         </p>
       </div>
 
@@ -107,8 +107,8 @@
   <!-- ══════════════ WHAT IT DETECTS ══════════════ -->
   <section class="section" style="background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);" aria-label="Risk signals">
     <div class="section-label">
-      <h2>What CodePulse Detects</h2>
-      <p>Four proven signals — extracted directly from your commit history.</p>
+      <h2>What CodePulse Measures</h2>
+      <p>Four kinds of signals from the commit history and the current code.</p>
     </div>
 
     <div class="features-grid">
@@ -117,7 +117,7 @@
         <div class="feature-icon">🔁</div>
         <h3>Code Churn</h3>
         <p>
-          Files that change constantly are statistically more likely to introduce bugs.
+          The idea: files that change all the time may be riskier.
           CodePulse tracks rolling churn windows (30, 60, 90 days) and spike ratios.
         </p>
       </div>
@@ -126,8 +126,8 @@
         <div class="feature-icon">👥</div>
         <h3>Bus Factor</h3>
         <p>
-          Files dominated by a single author carry hidden fragility. Low author diversity
-          is a single point of failure — and a reliable predictor of future breakage.
+          Files dominated by a single author carry hidden fragility. If that person
+          leaves, nobody else knows the file well.
         </p>
       </div>
 
@@ -135,17 +135,17 @@
         <div class="feature-icon">🔗</div>
         <h3>File Coupling</h3>
         <p>
-          Files that always change together share risk. CodePulse models co-change
-          patterns as a graph network and propagates risk across tightly coupled clusters.
+          Files that always change together may share risk. CodePulse counts how
+          often two files appear in the same commit.
         </p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">📈</div>
-        <h3>Complexity Trends</h3>
+        <h3>Complexity</h3>
         <p>
-          Rising cyclomatic complexity without matching coverage is a reliable failure
-          signal. CodePulse tracks complexity growth over time using Radon analysis.
+          CodePulse measures the cyclomatic complexity of the current code with Radon.
+          This works for Python files only.
         </p>
       </div>
 
@@ -155,12 +155,12 @@
   <!-- ══════════════ WHY IT'S DIFFERENT ══════════════ -->
   <section class="section why-section" aria-label="Why CodePulse is different">
     <div class="why-inner">
-      <h2>Not Static Analysis. Temporal Prediction.</h2>
+      <h2>It Reads the History, Not Only the Code.</h2>
       <p>
         Most code tools read what your codebase looks like right now. CodePulse reads the
         <em>history</em> of how it has evolved — the full record of changes, failures, and
-        patterns over time. Failure lives in the past, not the present state. CodePulse
-        predicts rather than reacts, so you can act before the bug is written.
+        patterns over time. It shows where bug fixes have gathered in the past. It has not
+        been shown to predict where the next bug will be.
       </p>
     </div>
   </section>
